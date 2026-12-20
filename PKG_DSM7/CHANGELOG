@@ -1,3 +1,13 @@
+2.2.0 [2026-12-20]
+
+  IMPLEMENTATIONS:
+ ● [spk]    include inotify directly in synOCR
+
+  BUGFIX:
+ ● [GUI]    clicking the app window now brings it to the front when another DSM window overlaps it
+ ● [GUI]    the update check on the overview page times out after a few seconds instead of blocking the window when DNS or GitHub is unreachable
+ 
+
 2.1.0 [2026-11-16]
 
   IMPLEMENTATIONS:

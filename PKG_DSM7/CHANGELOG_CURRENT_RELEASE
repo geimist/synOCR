@@ -1,13 +1,9 @@
-2.1.0 [2026-11-16]
+2.2.0 [2026-12-20]
 
   IMPLEMENTATIONS:
- ● [spk]    beep notification is now allways available
- ● [shell]  inotify start waits for encrypted source folders
- ● [shell]  OUTPUT/BACKUP: detect encrypted shares that are not mounted (enc-enum) and abort with a clear log line
- ● [spk]    permissions are set using a setuid helper—there is no need to manually run “synOCR-start.sh” as root
- ● [shell]  inotify debug log and package system logs are written to target/log (profile LOGDIR unchanged)
- ● [gui]    help page: download support data (package logs, configuration, DSM package log, /tmp/synOCR.history when present)
+ ● [spk]    include inotify directly in synOCR
 
-  BUGFIX
- ● [GUI]    The chip for the 4-digit year variable was not displayed correctly in older installations
- ● [shell]  the order of the Python modules has been changed to correctly resolve dependencies
+  BUGFIX:
+ ● [GUI]    clicking the app window now brings it to the front when another DSM window overlaps it
+ ● [GUI]    the update check on the overview page times out after a few seconds instead of blocking the window when DNS or GitHub is unreachable
+ 

@@ -268,10 +268,18 @@ if [[ "${synocr_request_page}" == "main" ]] || [[ "${synocr_request_page}" == ""
     repo_host_pattern=""
     repo_setup_guide_image=""
     repo_config_ready=0
-    if version_info=$(synocr_fetch_version_json); then
+    version_check_fail="/tmp/synOCR.version_check.fail"
+    version_check_skip=""
+    if [ -n "$(find "${version_check_fail}" -mmin -10 2>/dev/null)" ]; then
+        version_check_skip=1
+    fi
+    if [ -z "${version_check_skip}" ] && version_info=$(synocr_fetch_version_json); then
+        rm -f "${version_check_fail}"
         server_url=$(synocr_version_server_url "${version_info}")
         server_info=$(synocr_server_fetch_version_info "${server_url}")
         synocr_version_parse_package_repo "${version_info}"
+    elif [ -z "${version_check_skip}" ]; then
+        : > "${version_check_fail}"
     fi
     online_version=$(echo "${server_info}" | jq -r .dsm.dsm"${dsm_major}"."${release_channel}".version )
     downloadUrl=$(echo "${server_info}" | jq -r .dsm.dsm"${dsm_major}"."${release_channel}".downloadUrl )

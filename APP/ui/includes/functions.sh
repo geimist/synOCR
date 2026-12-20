@@ -1203,8 +1203,8 @@ synocr_release_channel() {
 }
 
 synocr_fetch_version_json() {
-    local connect_timeout="" max_time=""
-    local -a curl_args=(-s)
+    local connect_timeout="5" max_time="5"
+    local -a curl_args=(-s --ipv4)
     while [ $# -gt 0 ]; do
         case "$1" in
             --connect-timeout)
@@ -1220,8 +1220,7 @@ synocr_fetch_version_json() {
                 ;;
         esac
     done
-    [ -n "${connect_timeout}" ] && curl_args+=(--connect-timeout "${connect_timeout}")
-    [ -n "${max_time}" ] && curl_args+=(--max-time "${max_time}")
+    curl_args+=(--connect-timeout "${connect_timeout}" --max-time "${max_time}")
     local body=""
     body=$(curl "${curl_args[@]}" "${SYNOCR_VERSION_JSON_URL}" 2>/dev/null) || true
     if [ -z "${body}" ] || ! echo "${body}" | jq -e . >/dev/null 2>&1; then
@@ -1312,7 +1311,7 @@ synocr_server_fetch_version_info() {
         query="${query}&${key}=${val}"
     done
 
-    wget --no-check-certificate --timeout=20 --tries=3 -q -O - "${server_url}?${query}" 2>/dev/null || true
+    wget --no-check-certificate --inet4-only --timeout=5 --tries=1 -q -O - "${server_url}?${query}" 2>/dev/null || true
 }
 
 

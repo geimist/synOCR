@@ -279,6 +279,43 @@ echo '
 </head>
 <meta name="syno_sid" content="${sid}">
 <body>
+<script>
+// Clicks inside the iframe never reach the DSM document, so ask the DSM window
+// to come to the front. No-op when opened standalone (not inside a DSM window).
+// The lift lives here, not only in synOCR.js: DSM keeps that file for the whole
+// session, so a package update would otherwise call a raiseWindow that is not
+// loaded yet. bringToFront is a no-op while this window is already the active
+// one, so the element z-index is raised after that call.
+function raiseDsmWindow() {
+    try {
+        var host = window.top;
+        if (!host || host === window || !host.SYNO || !host.SYNO.SDS) return;
+        var sds = host.SYNO.SDS;
+        var win = sds.synOCR && sds.synOCR.Utils && sds.synOCR.Utils.ApplicationWindow;
+        if (!win && sds.AppMgr && sds.AppMgr.getByAppName) {
+            var apps = sds.AppMgr.getByAppName("SYNO.SDS.synOCR.Application") || [];
+            var inst = apps.length ? apps[0] : null;
+            if (inst && inst.window && inst.window.el) win = inst.window;
+        }
+        if (!win || !win.el) return;
+        var mgr = (sds.WindowMgr && sds.WindowMgr.bringToFront) ? sds.WindowMgr : win.manager;
+        if (mgr && mgr.bringToFront) mgr.bringToFront(win);
+        var maxZ = 0;
+        var nodes = host.document.querySelectorAll(".x-window, .syno-app-win");
+        for (var i = 0; i < nodes.length; i++) {
+            var z = parseInt(host.getComputedStyle(nodes[i]).zIndex, 10);
+            if (z > maxZ) maxZ = z;
+        }
+        if (win.setZIndex) win.setZIndex(maxZ + 10);
+        else win.el.setStyle("z-index", String(maxZ + 10));
+        if (mgr && mgr.getActive && mgr.getActive() !== win && win.setActive) win.setActive(true);
+    } catch (e) {
+        /* parent not accessible or window not available */
+    }
+}
+document.addEventListener("mousedown", raiseDsmWindow, true);
+document.addEventListener("touchstart", raiseDsmWindow, true);
+</script>
 <header></header>
     <article>
         <!-- container -->
