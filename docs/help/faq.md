@@ -8,7 +8,11 @@ Nein. Der Container Manager muss nur installiert sein und laufen. Das Image für
 
 ## Verlassen meine Dokumente das NAS?
 
-Die Texterkennung läuft auf deiner DiskStation. Verschickt wird ein Dokument nur, wenn du das selbst einrichtest, zum Beispiel als Anhang einer [Benachrichtigung](/guide/notifications) oder über ein [eigenes Skript](/reference/postscripts).
+Die Texterkennung läuft auf deiner DiskStation. Verschickt wird ein Dokument nur, wenn du das selbst einrichtest, zum Beispiel als Anhang einer [Benachrichtigung](/guide/notifications) oder über ein [eigenes Skript](/reference/postscripts). Was synOCR selbst überträgt, steht im [nächsten Abschnitt](#welche-daten-ubertragt-synocr).
+
+## Welche Daten überträgt synOCR?
+
+Einmal im Monat fragt synOCR bei einem Verarbeitungslauf nach, ob es eine neue Version gibt. Dabei sendet es technische Telemetriedaten (z. B. Version, Gerätemodell und eine zufällige Installations-ID), die die Entwicklung unterstützen. Dokumentinhalte, Dateinamen oder persönliche Daten sind nicht enthalten.
 
 ## Welche Dateien verarbeitet synOCR?
 

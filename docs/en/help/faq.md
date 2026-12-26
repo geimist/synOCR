@@ -8,7 +8,11 @@ No. Container Manager only has to be installed and running. synOCR downloads the
 
 ## Do my documents leave the NAS?
 
-Text recognition runs on your DiskStation. A document is only sent elsewhere if you set that up, for example as an attachment to a [notification](/en/guide/notifications) or through a [custom script](/en/reference/postscripts).
+Text recognition runs on your DiskStation. A document is only sent elsewhere if you set that up, for example as an attachment to a [notification](/en/guide/notifications) or through a [custom script](/en/reference/postscripts). The [next section](#what-data-does-synocr-transmit) explains what synOCR itself transmits.
+
+## What data does synOCR transmit?
+
+Once a month, during a processing run, synOCR checks whether a new version is available. It also sends technical telemetry data (such as the version, device model and a random installation ID) that supports development. Document contents, file names or personal details are not included.
 
 ## Which files does synOCR process?
 
