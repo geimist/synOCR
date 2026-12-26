@@ -18,6 +18,10 @@ const t = computed(() => de.value ? {
   why: [
     'Viele Papierlos-Lösungen verwalten Dokumente in einer eigenen Datenbank. synOCR legt sie als normale PDFs in deine Freigaben. Du findest sie in der File Station, sicherst sie mit deinem gewohnten Backup und kannst sie auch ohne synOCR öffnen.',
     'Eingerichtet wird alles in der DSM-Oberfläche. Um Docker und OCRmyPDF kümmert sich synOCR selbst.'],
+  gains: [
+    ['Updates ohne Bangen', 'Dein Archiv hängt an keiner Datenbank, die bei einem Versionswechsel umgebaut werden muss. synOCR speichert nur Einstellungen, Regeln und Zähler in einer eigenen kleinen Datenbank. Deine abgelegten Dokumente bleiben bei einem Update unberührt.'],
+    ['Umziehen heißt kopieren', 'Wechselst du irgendwann das NAS oder das System, nimmst du deine Ordner einfach mit. Der erkannte Text steckt im PDF, Datum und Tags stehen im Dateinamen. Ein Export ist nicht nötig.'],
+    ['Aufhören geht jederzeit', 'Auch wenn du synOCR deinstallierst, bleiben deine Dokumente benannt, sortiert und durchsuchbar.']],
   stepsT: 'So läuft es ab',
   steps: [
     ['Ablegen', 'Der Scanner oder deine Scan-App speichert in den Quellordner. Die Ordnerüberwachung bemerkt neue Dateien.'],
@@ -47,6 +51,10 @@ const t = computed(() => de.value ? {
   why: [
     'Many paperless tools manage documents in their own database. synOCR stores them as ordinary PDFs in your shared folders. You find them in File Station, include them in your usual backup and can open them without synOCR.',
     'Everything is set up in the DSM interface. synOCR takes care of Docker and OCRmyPDF itself.'],
+  gains: [
+    ['Updates without worry', 'Your archive does not depend on a database that has to be converted when the version changes. synOCR only keeps settings, rules and counters in a small database of its own. An update leaves your filed documents untouched.'],
+    ['Moving means copying', 'If you switch to another NAS or system one day, you simply take your folders with you. The recognized text is inside the PDF, and the date and tags are in the file name. No export needed.'],
+    ['Stop whenever you like', 'Even if you uninstall synOCR, your documents stay named, sorted and searchable.']],
   stepsT: 'How it works',
   steps: [
     ['Drop', 'Your scanner or scan app saves to the source folder. Folder monitoring notices new files.'],
@@ -100,7 +108,10 @@ const t = computed(() => de.value ? {
 
     <section class="split">
       <h2>{{ t.whyT }}</h2>
-      <div><p v-for="p in t.why" :key="p">{{ p }}</p></div>
+      <div>
+        <p v-for="p in t.why" :key="p">{{ p }}</p>
+        <div v-for="[h, p] in t.gains" :key="h" class="gain"><h3>{{ h }}</h3><p>{{ p }}</p></div>
+      </div>
     </section>
 
     <section class="split">
