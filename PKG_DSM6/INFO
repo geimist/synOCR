@@ -18,7 +18,7 @@ reloadui="yes"
 silent_upgrade="yes"
 silent_uninstall="no"
 dsmappname=SYNO.SDS.synOCR.Application
-helpurl="https://www.synology-forum.de/threads/synocr-gui-fuer-ocrmypdf.99647/"
+helpurl="https://geimist.github.io/synOCR/"
 beta="yes"
 report_url="https://www.synology-forum.de/threads/synocr-gui-fuer-ocrmypdf.99647/"
 install_dep_packages="py3k>=3.8.2-0150"
