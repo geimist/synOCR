@@ -1,4 +1,4 @@
-![Visitors](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2Fgeimist%2FsynOCR&label=Visitors&icon=github&color=%23ffc107&message=&style=flat&tz=Europe%2FBerlin)
+![Visitors](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2Fgeimist%2FsynOCR&label=Visitors&icon=github&color=%23ffc107&message=&style=flat&tz=Europe%2FBerlin) [![Downloads](https://img.shields.io/github/downloads/geimist/synOCR/total?style=flat&logo=github&label=Downloads&color=1a56a8)](https://github.com/geimist/synOCR/releases)
 
 # synOCR
 
